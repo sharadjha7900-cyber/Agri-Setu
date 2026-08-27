@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agri-Setu smart agriculture intelligence dashboard">
+  <title>Agri-Setu | Smart Agriculture</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌱</div>
+      <div><h1>Agri-Setu</h1><p>Smart Agriculture Intelligence</p></div>
+    </div>
+    <div class="live"><span></span> LIVE SENSOR FEED</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FARMER DASHBOARD</p>
+        <h2>Turn field data into better decisions.</h2>
+        <p class="muted">Monitor your field and get crop-aware, explainable recommendations in one place.</p>
+      </div>
+      <div class="selectors">
+        <label>Field<select id="field"></select></label>
+      </div>
+    </section>
+
+    <section class="metric-grid">
+      <article class="metric"><span>💧</span><p>Soil moisture</p><strong id="soil">--</strong><small>%</small><em id="soilStatus">--</em></article>
+      <article class="metric"><span>🌡️</span><p>Temperature</p><strong id="temp">--</strong><small>°C</small><em>Live</em></article>
+      <article class="metric"><span>💨</span><p>Humidity</p><strong id="humidity">--</strong><small>%</small><em>Live</em></article>
+      <article class="metric"><span>☀️</span><p>Light intensity</p><strong id="light">--</strong><small>lux</small><em>Live</em></article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel recommendation">
+        <div class="panel-title">
+          <div><p class="eyebrow">AI-ASSISTED INSIGHT</p><h3 id="action">Loading...</h3></div>
+          <span id="priority" class="badge">--</span>
+        </div>
+        <div class="confidence"><div><span>Confidence</span><b id="confidence">--%</b></div><div class="bar"><i id="confidenceBar"></i></div></div>
+        <h4>Why this recommendation?</h4>
+        <ul id="reasons"></ul>
+        <div class="health"><span>Field health</span><strong id="health">--/100</strong></div>
+      </article>
+
+      <article class="panel">
+        <p class="eyebrow">FIELD PROFILE</p>
+        <h3 id="fieldName">--</h3>
+        <div class="profile"><span>📍 Location</span><b id="location">--</b></div>
+        <div class="profile"><span>🌾 Crop</span><b id="crop">--</b></div>
+        <div class="profile"><span>📐 Area</span><b id="area">--</b></div>
+        <div class="profile"><span>🌧️ Rainfall</span><b id="rain">--</b></div>
+        <div class="profile"><span>🕒 Updated</span><b id="updated">--</b></div>
+      </article>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-title">
+        <div><p class="eyebrow">HISTORY</p><h3>Soil moisture trend</h3></div>
+        <span class="muted">Last 12 readings</span>
+      </div>
+      <canvas id="moistureChart" height="95"></canvas>
+    </section>
+
+    <section class="assistant-grid">
+      <article class="panel assistant">
+        <p class="eyebrow">FARMER ASSISTANT</p>
+        <h3>Ask about your field</h3>
+        <p class="muted">Try: “Should I irrigate?”, “How is the field health?”, or “What is the temperature?”</p>
+        <div id="chat" class="chat"></div>
+        <form id="assistantForm">
+          <input id="question" placeholder="Ask a question..." autocomplete="off">
+          <button>Ask</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <p class="eyebrow">SYSTEM STATUS</p>
+        <h3>Prototype readiness</h3>
+        <div class="status-row"><span>Sensor simulator</span><b class="ok">ONLINE</b></div>
+        <div class="status-row"><span>REST API</span><b class="ok">ONLINE</b></div>
+        <div class="status-row"><span>Recommendation engine</span><b class="ok">ONLINE</b></div>
+        <div class="status-row"><span>Hardware integration</span><b class="planned">READY</b></div>
+        <div class="note"><strong>Demo mode</strong><p>Sensor values are simulated every 8 seconds. The same API accepts real ESP32/Arduino readings.</p></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>Agri-Setu · Smart agriculture prototype · Built for demonstration</footer>
+  <script src="app.js"></script>
+</body>
+</html>
